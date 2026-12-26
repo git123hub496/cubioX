@@ -1333,7 +1333,7 @@ export const WikiVisualExample: React.FC<{
       {
         title: 'Android (APK)',
         file: 'Cubio-debug.apk',
-        href: '/downloads/Cubio-debug.apk',
+        href: 'https://raw.githubusercontent.com/git123hub496/cubioX/c6265d1/Cubio-debug.apk',
         icon: <Smartphone className="w-5 h-5" />,
         note: 'Direct Android debug APK build (~21 MB). Open on your Android device and allow installing unknown apps when prompted.',
       },
@@ -1420,7 +1420,7 @@ export const WikiVisualExample: React.FC<{
                   </a>
                   {ver.current && (
                     <a
-                      href="/downloads/Cubio-debug.apk"
+                      href="https://raw.githubusercontent.com/git123hub496/cubioX/c6265d1/Cubio-debug.apk"
                       download="Cubio-debug.apk"
                       className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer"
                     >

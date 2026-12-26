@@ -24,7 +24,7 @@ const FILES = {
   windows: { href: '/downloads/Install-Cubio.bat', name: 'Install-Cubio.bat' },
   mac: { href: '/downloads/install-cubio-mac.command', name: 'install-cubio-mac.command' },
   linux: { href: '/downloads/install-cubio-linux.sh', name: 'install-cubio-linux.sh' },
-  android: { href: '/downloads/Cubio-debug.apk', name: 'Cubio-debug.apk' },
+  android: { href: 'https://raw.githubusercontent.com/git123hub496/cubioX/c6265d1/Cubio-debug.apk', name: 'Cubio-debug.apk' },
 } as const;
 
 const CopyBox: React.FC<{ command: string }> = ({ command }) => {
