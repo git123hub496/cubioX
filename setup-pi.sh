@@ -60,8 +60,8 @@ fi
 # 3. Install npm dependencies, Electron, and build CubioX production bundle
 echo "[3/6] Installing Node & Electron dependencies and building ${APP_NAME}..."
 cd "${APP_DIR}"
-npm install
-npm install --save-dev electron
+npm install --legacy-peer-deps
+npm install --legacy-peer-deps --save-dev electron
 npm run build
 
 # 4. Rebrand Raspberry Pi OS identity to CubioX OS (with safe backups)

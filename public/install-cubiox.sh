@@ -5,7 +5,7 @@ set -euo pipefail
 # CubioX OS — Root Downloader, Updater & Raspberry Pi OS Rebrander
 # ==============================================================================
 
-DEFAULT_CUBIOX_URL="https://ai.studio"
+DEFAULT_CUBIOX_URL="https://cubiox.ai.studio"
 CUBIOX_URL="${CUBIOX_URL:-$DEFAULT_CUBIOX_URL}"
 CUBIOX_REPO="${CUBIOX_REPO:-}"
 INSTALL_DIR="${CUBIOX_INSTALL_DIR:-$HOME/cubiox-os}"
@@ -49,7 +49,7 @@ else
   curl -fsSL "${SOURCE_ARCHIVE_URL}" -o "${ARCHIVE_TMP}"
 
   # Guard against HTML responses
-  if head -c 50 "${ARCHIVE_TMP}" | grep -qiE '<!doctype html|<html'; then
+  if head -c 512 "${ARCHIVE_TMP}" | LC_ALL=C grep -qiE '<!doctype html|<html'; then
     echo "Error: ${SOURCE_ARCHIVE_URL} returned HTML instead of a .tar.gz archive."
     echo "Ensure cubiox-source.tar.gz is inside public/ and redeploy cubiox.ai.studio."
     rm -f "${ARCHIVE_TMP}"
@@ -63,7 +63,7 @@ fi
 
 # 3. Run Raspberry Pi setup + CubioX OS rebrand
 echo "[2/3] Running CubioX OS setup & rebrand..."
-chmod +x "${INSTALL_DIR}/setup-pi.sh" "${INSTALL_DIR}/install-cubiox.sh" 2>/dev/null || true
+chmod +x "${INSTALL_DIR}/setup-pi.sh" "${INSTALL_DIR}/public/install-cubiox.sh" 2>/dev/null || true
 CUBIOX_REBRAND="${FORCE_REBRAND}" bash "${INSTALL_DIR}/setup-pi.sh"
 
 # 4. Install one-command updater: `cubiox-update`
@@ -79,9 +79,9 @@ if [[ -d "\${INSTALL_DIR}/.git" ]]; then
 elif [[ -f "\${INSTALL_DIR}/.cubiox-source-url" ]]; then
   URL="\$(cat "\${INSTALL_DIR}/.cubiox-source-url")"
   echo "Pulling latest CubioX OS from \${URL}..."
-  CUBIOX_URL="\${URL}" CUBIOX_INSTALL_DIR="\${INSTALL_DIR}" CUBIOX_REBRAND=1 bash "\${INSTALL_DIR}/install-cubiox.sh"
+  CUBIOX_URL="\${URL}" CUBIOX_INSTALL_DIR="\${INSTALL_DIR}" CUBIOX_REBRAND=1 bash "\${INSTALL_DIR}/public/install-cubiox.sh"
 else
-  echo "No source URL configured. Run with CUBIOX_URL=<url> bash \${INSTALL_DIR}/install-cubiox.sh"
+  echo "No source URL configured. Run with CUBIOX_URL=<url> bash \${INSTALL_DIR}/public/install-cubiox.sh"
   exit 1
 fi
 EOF

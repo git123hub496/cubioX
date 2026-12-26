@@ -1,4 +1,5 @@
 node_modules/
+public/cubiox-source.tar.gz
 build/
 dist/
 coverage/

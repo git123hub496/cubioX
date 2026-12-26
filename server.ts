@@ -4,7 +4,6 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import fs from 'node:fs';
-import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
 import {
@@ -4600,30 +4599,15 @@ async function startServer() {
     } else if (low.endsWith('.tar.gz')) {
       res.setHeader('Content-Type', 'application/gzip');
       res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'no-store');
+    } else if (low.endsWith('.sh')) {
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'no-store');
     }
   };
 
-  // Root-level CubioX OS scripts & live source bundle for Raspberry Pi pull/update
-  app.get('/install-cubiox.sh', (req, res) => {
-    const scriptPath = path.resolve(__dirname, 'install-cubiox.sh');
-    if (!fs.existsSync(scriptPath)) {
-      res.status(404).type('text/plain').send('install-cubiox.sh not found.');
-      return;
-    }
-    const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
-    const rawProto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https').split(',')[0].trim();
-    const safeProto = rawProto === 'http' ? 'http' : 'https';
-    const safeHost = /^[a-zA-Z0-9.:-]+$/.test(rawHost) ? rawHost : '';
-    const origin = safeHost ? `${safeProto}://${safeHost}` : '';
-    const body = fs
-      .readFileSync(scriptPath, 'utf8')
-      .replace('__CUBIOX_SERVER_URL__', origin);
-    res.setHeader('Content-Type', 'text/x-shellscript; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="install-cubiox.sh"');
-    res.setHeader('Cache-Control', 'no-store');
-    res.send(body);
-  });
-
+  // CubioX OS setup script for Raspberry Pi
   app.get('/setup-pi.sh', (_req, res) => {
     const scriptPath = path.resolve(__dirname, 'setup-pi.sh');
     if (!fs.existsSync(scriptPath)) {
@@ -4636,51 +4620,8 @@ async function startServer() {
     res.sendFile(scriptPath);
   });
 
-  app.get('/cubiox-source.tar.gz', (_req, res) => {
-    res.setHeader('Content-Type', 'application/gzip');
-    res.setHeader('Content-Disposition', 'attachment; filename="cubiox-source.tar.gz"');
-    res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-
-    const tarProc = spawn(
-      'tar',
-      [
-        '-czf',
-        '-',
-        '--exclude=./node_modules',
-        '--exclude=./.git',
-        '--exclude=./.aistudio',
-        '--exclude=./dist',
-        '--exclude=./dev-dist',
-        '--exclude=./.env',
-        '--exclude=./.env.local',
-        '--exclude=./.env.*',
-        '--exclude=./Cubio-debug.apk',
-        '--exclude=./*.apk',
-        '--exclude=./*.aab',
-        '--exclude=./public/downloads/ctat',
-        '--exclude=./public/downloads/ctct',
-        '--exclude=./public/downloads/*.apk',
-        '--exclude=./public/downloads/*.aab',
-        '.',
-      ],
-      { cwd: __dirname }
-    );
-
-    tarProc.stdout.pipe(res);
-    tarProc.on('error', () => {
-      if (!res.headersSent) {
-        res.status(500).type('text/plain').send('Failed to bundle CubioX source.');
-      } else {
-        res.end();
-      }
-    });
-    res.on('close', () => {
-      if (!tarProc.killed) {
-        tarProc.kill('SIGTERM');
-      }
-    });
-  });
+  // Raw files from public/ (install-cubiox.sh, cubiox-source.tar.gz), ahead of any HTML fallback
+  app.use(express.static(path.resolve(__dirname, 'public'), { setHeaders: setPackageHeaders }));
 
   if (!isProd || !fs.existsSync(distDir)) {
     const publicDownloadsDir = path.resolve(__dirname, 'public', 'downloads');
@@ -4688,7 +4629,7 @@ async function startServer() {
     app.get('/api/*', (_req, res) => {
       res.status(404).json({ ok: false, error: 'API route not found.' });
     });
-    app.get(/\.(apk|aab|zip|tar\.gz)$/i, (_req, res) => {
+    app.get(/\.(apk|aab|zip|tar\.gz|sh)$/i, (_req, res) => {
       res.status(404).type('text/plain').send('Downloadable package not found.');
     });
     const { createServer: createViteServer } = await import('vite');
@@ -4706,7 +4647,7 @@ async function startServer() {
     app.get('/api/*', (_req, res) => {
       res.status(404).json({ ok: false, error: 'API route not found.' });
     });
-    app.get(/\.(apk|aab|zip|tar\.gz)$/i, (_req, res) => {
+    app.get(/\.(apk|aab|zip|tar\.gz|sh)$/i, (_req, res) => {
       res.status(404).type('text/plain').send('Downloadable package not found.');
     });
     app.get('*', (_req, res) => {

@@ -58,7 +58,7 @@ export default defineConfig(() => {
         workbox: {
           maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
           navigateFallback: 'index.html',
-          navigateFallbackDenylist: [/^\/api\//, /^\/ws\//, /^\/downloads\//, /^\/NOVAID$/, /^\/auth\//, /^\/version\.json$/],
+          navigateFallbackDenylist: [/^\/api\//, /^\/ws\//, /^\/downloads\//, /^\/NOVAID$/, /^\/auth\//, /^\/version\.json$/, /^\/install-cubiox\.sh/, /^\/cubiox-source\.tar\.gz/],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
           runtimeCaching: [
             {
