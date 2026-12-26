@@ -4,6 +4,7 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import fs from 'node:fs';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
 import {
@@ -4618,6 +4619,24 @@ async function startServer() {
     res.setHeader('Content-Disposition', 'attachment; filename="setup-pi.sh"');
     res.setHeader('Cache-Control', 'no-store');
     res.sendFile(scriptPath);
+  });
+
+  // Source bundle for install-cubiox.sh, created per download so it adds nothing to the published build.
+  // It is public, so secrets and app packages stay out.
+  app.get('/cubiox-source.tar.gz', (_req, res) => {
+    res.setHeader('Content-Type', 'application/gzip');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    const excludes = [
+      'node_modules', '.git', './dist', './public/cubiox-source.tar.gz', '.env', '.env.*',
+      './dev-dist', './.aistudio', './ctat-workspace', './ctct-workspace',
+      './public/downloads/ctat', './public/downloads/ctct', '*.apk', '*.aab',
+    ];
+    const tar = spawn('tar', ['-czf', '-', ...excludes.map((e) => `--exclude=${e}`), '.'], { cwd: __dirname });
+    tar.on('error', () => res.destroy());
+    tar.on('close', (code) => (code === 0 ? res.end() : res.destroy()));
+    tar.stdout.pipe(res, { end: false });
+    res.on('close', () => tar.kill());
   });
 
   // Raw files from public/ (install-cubiox.sh, cubiox-source.tar.gz), ahead of any HTML fallback
