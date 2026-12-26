@@ -1,0 +1,549 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Orange accent: every cool-colored UI utility (blue, sky, indigo, violet, purple,
+   fuchsia, cyan, teal) renders as orange. Green (success), red/rose (danger) and amber
+   are left alone. Change these values to restyle everything at once.
+   Hex colors used by game content (avatars, canvas, map themes) are intentionally untouched. */
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cubiox-orange: #FF6B00;
+  --color-sky-50: #fff7ed;
+  --color-sky-100: #ffedd5;
+  --color-sky-200: #fed7aa;
+  --color-sky-300: #fdba74;
+  --color-sky-400: #fb923c;
+  --color-sky-500: #f97316;
+  --color-sky-600: #ea580c;
+  --color-sky-700: #c2410c;
+  --color-sky-800: #9a3412;
+  --color-sky-900: #7c2d12;
+  --color-sky-950: #431407;
+  --color-blue-50: #fff7ed;
+  --color-blue-100: #ffedd5;
+  --color-blue-200: #fed7aa;
+  --color-blue-300: #fdba74;
+  --color-blue-400: #fb923c;
+  --color-blue-500: #f97316;
+  --color-blue-600: #ea580c;
+  --color-blue-700: #c2410c;
+  --color-blue-800: #9a3412;
+  --color-blue-900: #7c2d12;
+  --color-blue-950: #431407;
+  --color-indigo-50: #fff7ed;
+  --color-indigo-100: #ffedd5;
+  --color-indigo-200: #fed7aa;
+  --color-indigo-300: #fdba74;
+  --color-indigo-400: #fb923c;
+  --color-indigo-500: #f97316;
+  --color-indigo-600: #ea580c;
+  --color-indigo-700: #c2410c;
+  --color-indigo-800: #9a3412;
+  --color-indigo-900: #7c2d12;
+  --color-indigo-950: #431407;
+  --color-violet-50: #fff7ed;
+  --color-violet-100: #ffedd5;
+  --color-violet-200: #fed7aa;
+  --color-violet-300: #fdba74;
+  --color-violet-400: #fb923c;
+  --color-violet-500: #f97316;
+  --color-violet-600: #ea580c;
+  --color-violet-700: #c2410c;
+  --color-violet-800: #9a3412;
+  --color-violet-900: #7c2d12;
+  --color-violet-950: #431407;
+  --color-purple-50: #fff7ed;
+  --color-purple-100: #ffedd5;
+  --color-purple-200: #fed7aa;
+  --color-purple-300: #fdba74;
+  --color-purple-400: #fb923c;
+  --color-purple-500: #f97316;
+  --color-purple-600: #ea580c;
+  --color-purple-700: #c2410c;
+  --color-purple-800: #9a3412;
+  --color-purple-900: #7c2d12;
+  --color-purple-950: #431407;
+  --color-fuchsia-50: #fff7ed;
+  --color-fuchsia-100: #ffedd5;
+  --color-fuchsia-200: #fed7aa;
+  --color-fuchsia-300: #fdba74;
+  --color-fuchsia-400: #fb923c;
+  --color-fuchsia-500: #f97316;
+  --color-fuchsia-600: #ea580c;
+  --color-fuchsia-700: #c2410c;
+  --color-fuchsia-800: #9a3412;
+  --color-fuchsia-900: #7c2d12;
+  --color-fuchsia-950: #431407;
+  --color-cyan-50: #fff7ed;
+  --color-cyan-100: #ffedd5;
+  --color-cyan-200: #fed7aa;
+  --color-cyan-300: #fdba74;
+  --color-cyan-400: #fb923c;
+  --color-cyan-500: #f97316;
+  --color-cyan-600: #ea580c;
+  --color-cyan-700: #c2410c;
+  --color-cyan-800: #9a3412;
+  --color-cyan-900: #7c2d12;
+  --color-cyan-950: #431407;
+  --color-teal-50: #fff7ed;
+  --color-teal-100: #ffedd5;
+  --color-teal-200: #fed7aa;
+  --color-teal-300: #fdba74;
+  --color-teal-400: #fb923c;
+  --color-teal-500: #f97316;
+  --color-teal-600: #ea580c;
+  --color-teal-700: #c2410c;
+  --color-teal-800: #9a3412;
+  --color-teal-900: #7c2d12;
+  --color-teal-950: #431407;
+}
+
+:root {
+  color-scheme: light dark;
+  --console-rail-w: clamp(148px, 14.2857vw, 280px);
+  --foldable-top-h: env(viewport-segment-height 0 0, 50dvh);
+  --foldable-hinge-h: 0px;
+  --cx-accent: #FF6B00;
+  --cx-accent-light: #FF9447;
+  --cx-accent-dark: #CC5200;
+  --cx-accent-fg: #FFFFFF;
+  --cx-accent-soft: rgba(255, 107, 0, 0.16);
+  --cx-bg: #FFD8BD;
+  --cx-header: #FFE8D6;
+  --cx-surface: #FFFFFF;
+  --cx-surface-hover: #FFF0E5;
+  --cx-border-soft: rgba(255, 107, 0, 0.38);
+  --cx-text: #181410;
+  --cx-muted: rgba(24, 20, 16, 0.68);
+}
+
+html.dark {
+  --cx-accent-soft: rgba(255, 107, 0, 0.28);
+  --cx-bg: #64310D;
+  --cx-header: #52280A;
+  --cx-surface: #45240E;
+  --cx-surface-hover: #5C3012;
+  --cx-border-soft: rgba(255, 107, 0, 0.45);
+  --cx-text: #FFFFFF;
+  --cx-muted: rgba(255, 255, 255, 0.72);
+}
+
+/* Mobile web zoom-out feel so phone screens fit full UI layouts clearly */
+@media (max-width: 639px) {
+  html:not(.console-mode) {
+    font-size: 13px;
+  }
+}
+
+[data-gamepad-focused="true"] {
+  outline: 3px solid var(--cx-accent, #FF6B00) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--cx-accent-soft, rgba(251, 146, 60, 0.28)) !important;
+  transform: translateY(-1px);
+  transition: box-shadow 140ms ease, transform 140ms ease, outline-color 140ms ease;
+}
+
+/* Console Mode: automatically enabled when a controller is detected */
+html.console-mode {
+  font-size: 16.5px;
+}
+
+@media (min-width: 1280px) {
+  html.console-mode {
+    font-size: 17.5px;
+  }
+}
+
+@media (min-width: 1600px) {
+  html.console-mode {
+    font-size: 19px;
+  }
+}
+
+html.console-mode [data-gamepad-focused="true"] {
+  outline: 4px solid rgba(251, 146, 60, 1) !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px rgba(251, 146, 60, 0.34), 0 14px 30px -6px rgba(234, 88, 12, 0.5) !important;
+  transform: scale(1.015);
+}
+
+/* Keep full-screen views & modals cleanly inside the right 6/7th area next to the left 1/7th Console rail */
+html.console-mode .w-screen {
+  width: 100%;
+}
+
+html.console-mode .fixed.inset-0:not([data-console-rail="true"]) {
+  left: var(--console-rail-w);
+  width: auto;
+}
+
+/* Foldable L-Shape Mode: keep popups, drawers, popovers, and toasts scaled cleanly on the top screen */
+html.foldable-mode:not(.console-mode) {
+  font-size: clamp(11px, 1.55dvh, 13.5px);
+}
+
+html.foldable-mode .fixed.inset-0.flex.items-center.justify-center {
+  align-items: center !important;
+  justify-content: center !important;
+  padding-top: 0.5rem !important;
+  padding-left: 0.625rem !important;
+  padding-right: 0.625rem !important;
+  padding-bottom: calc(100dvh - var(--foldable-top-h, 50dvh) + 0.5rem) !important;
+}
+
+html.foldable-mode .fixed.inset-0.flex.items-center.justify-center > *:not(style) {
+  max-height: calc(var(--foldable-top-h, 50dvh) - 1rem) !important;
+  max-width: calc(100vw - 1.25rem);
+  overflow-y: auto !important;
+}
+
+html.foldable-mode .fixed.inset-0.flex:has(> aside),
+html.foldable-mode .fixed.inset-0.flex.justify-end {
+  padding-bottom: calc(100dvh - var(--foldable-top-h, 50dvh)) !important;
+}
+
+html.foldable-mode .fixed.inset-0.flex:has(> aside) > aside,
+html.foldable-mode .fixed.inset-0.flex.justify-end > div {
+  height: var(--foldable-top-h, 50dvh) !important;
+  max-height: var(--foldable-top-h, 50dvh) !important;
+  overflow-y: auto !important;
+}
+
+html.foldable-mode [data-foldable-popover="true"] {
+  max-height: calc(var(--foldable-top-h, 50dvh) - 1rem) !important;
+}
+
+html.foldable-mode [data-foldable-toast="top"] {
+  top: 0.5rem !important;
+  right: 0.5rem !important;
+  max-width: min(calc(100vw - 1rem), 22rem);
+}
+
+html.foldable-mode [data-foldable-toast="bottom"] {
+  top: auto !important;
+  right: 0.5rem !important;
+  bottom: calc(100dvh - var(--foldable-top-h, 50dvh) + 0.5rem) !important;
+  max-width: min(calc(100vw - 1rem), 22rem);
+}
+
+@keyframes cagDanceGroove {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg) scaleX(1.04) scaleY(0.95);
+  }
+  25% {
+    transform: translateY(-9px) rotate(5deg) scaleX(0.95) scaleY(1.06);
+  }
+  50% {
+    transform: translateY(0) rotate(4deg) scaleX(1.06) scaleY(0.93);
+  }
+  75% {
+    transform: translateY(-11px) rotate(-5deg) scaleX(0.94) scaleY(1.07);
+  }
+}
+
+@keyframes cagDanceBounce {
+  0%, 100% {
+    transform: translateY(0) scaleX(1.08) scaleY(0.9);
+  }
+  30% {
+    transform: translateY(-13px) rotate(-6deg) scaleX(0.93) scaleY(1.08);
+  }
+  55% {
+    transform: translateY(0) scaleX(1.07) scaleY(0.92);
+  }
+  80% {
+    transform: translateY(-10px) rotate(6deg) scaleX(0.95) scaleY(1.06);
+  }
+}
+
+@keyframes cagDanceSway {
+  0%, 100% {
+    transform: translateY(-1px) translateX(-3px) rotate(-7deg) scaleX(1.02) scaleY(0.97);
+  }
+  25% {
+    transform: translateY(-10px) translateX(0px) rotate(0deg) scaleX(0.94) scaleY(1.07);
+  }
+  50% {
+    transform: translateY(-1px) translateX(3px) rotate(7deg) scaleX(1.02) scaleY(0.97);
+  }
+  75% {
+    transform: translateY(-8px) translateX(0px) rotate(0deg) scaleX(0.95) scaleY(1.05);
+  }
+}
+
+@keyframes cagMusicFloat {
+  0%, 100% {
+    transform: translateY(2px) rotate(-8deg) scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-7px) rotate(10deg) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.cag-dance-groove {
+  animation: cagDanceGroove 0.92s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.cag-dance-bounce {
+  animation: cagDanceBounce 0.84s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.cag-dance-sway {
+  animation: cagDanceSway 1.05s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.cag-music-float {
+  animation: cagMusicFloat 1.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cagSnowFall {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(18px, 310px, 0) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cagPassportFlipFromRight {
+  0% {
+    transform: perspective(1400px) rotateY(72deg) scale(0.97);
+    opacity: 0.2;
+  }
+  60% {
+    transform: perspective(1400px) rotateY(-5deg) scale(1.005);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cagPassportFlipFromLeft {
+  0% {
+    transform: perspective(1400px) rotateY(-72deg) scale(0.97);
+    opacity: 0.2;
+  }
+  60% {
+    transform: perspective(1400px) rotateY(5deg) scale(1.005);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cagPassportSheetSweepNext {
+  0% {
+    transform: perspective(1400px) rotateY(0deg);
+    opacity: 0.85;
+  }
+  45% {
+    transform: perspective(1400px) rotateY(-95deg);
+    opacity: 0.65;
+  }
+  100% {
+    transform: perspective(1400px) rotateY(-178deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cagPassportSheetSweepPrev {
+  0% {
+    transform: perspective(1400px) rotateY(0deg);
+    opacity: 0.85;
+  }
+  45% {
+    transform: perspective(1400px) rotateY(95deg);
+    opacity: 0.65;
+  }
+  100% {
+    transform: perspective(1400px) rotateY(178deg);
+    opacity: 0;
+  }
+}
+
+.cag-snow-fall {
+  animation: cagSnowFall var(--snow-duration, 7.5s) linear var(--snow-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.cag-passport-flip-next {
+  transform-origin: left center;
+  animation: cagPassportFlipFromRight 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.cag-passport-flip-prev {
+  transform-origin: right center;
+  animation: cagPassportFlipFromLeft 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.cag-passport-sheet-next {
+  transform-origin: left center;
+  animation: cagPassportSheetSweepNext 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.cag-passport-sheet-prev {
+  transform-origin: right center;
+  animation: cagPassportSheetSweepPrev 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cag-dance-groove,
+  .cag-dance-bounce,
+  .cag-dance-sway,
+  .cag-music-float,
+  .cag-snow-fall,
+  .cag-passport-flip-next,
+  .cag-passport-flip-prev,
+  .cag-passport-sheet-next,
+  .cag-passport-sheet-prev {
+    animation: none;
+  }
+}
+
+/* Real Liquid Glass: strictly enabled only on Mac, iPad, and iPhone when toggled ON in Settings */
+html.cubio-liquid-glass {
+  --cubio-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.62), inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+  --cubio-glass-depth: 0 10px 28px -10px rgba(41, 16, 2, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  html.cubio-liquid-glass {
+    --cubio-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    --cubio-glass-depth: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+  }
+}
+
+html.cubio-liquid-glass .backdrop-blur-md {
+  -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(14px) saturate(185%) brightness(1.04);
+}
+
+html.cubio-liquid-glass .backdrop-blur-lg {
+  -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(1.05);
+  backdrop-filter: blur(20px) saturate(190%) brightness(1.05);
+}
+
+html.cubio-liquid-glass .backdrop-blur-xl {
+  -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(1.05);
+  backdrop-filter: blur(26px) saturate(195%) brightness(1.05);
+  box-shadow: var(--cubio-glass-rim), var(--cubio-glass-depth);
+}
+
+html.cubio-liquid-glass .backdrop-blur-2xl {
+  -webkit-backdrop-filter: blur(38px) saturate(200%) brightness(1.06);
+  backdrop-filter: blur(38px) saturate(200%) brightness(1.06);
+  box-shadow: var(--cubio-glass-rim), var(--cubio-glass-depth);
+}
+
+html.cubio-liquid-glass .backdrop-blur-3xl {
+  -webkit-backdrop-filter: blur(52px) saturate(205%) brightness(1.06);
+  backdrop-filter: blur(52px) saturate(205%) brightness(1.06);
+  box-shadow: var(--cubio-glass-rim), var(--cubio-glass-depth);
+}
+
+/* Smooth glass focus and crisp rendering */
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#root {
+  overscroll-behavior: none;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.cx-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.cx-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes cxBootProgress {
+  0% { transform: scaleX(0); }
+  65% { transform: scaleX(0.78); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes cxLogoPop {
+  0% { transform: scale(0.84); opacity: 0; }
+  65% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.cx-boot-progress {
+  transform-origin: left center;
+  animation: cxBootProgress 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cx-logo-pop {
+  animation: cxLogoPop 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-boot-progress,
+  .cx-logo-pop {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+html.cubio-native-apk,
+html.cubio-native-apk body {
+  height: 100dvh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html.cubio-native-apk [data-web-only="true"] {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  [data-web-only="true"] {
+    display: none !important;
+  }
+}

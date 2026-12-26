@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.env
+ctat-workspace/
+ctat-build-report.json
+ctct-workspace/
+ctct-build-report.json

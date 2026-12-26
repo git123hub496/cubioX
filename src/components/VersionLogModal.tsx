@@ -1,0 +1,208 @@
+import React from 'react';
+import { History, Check, Calendar } from 'lucide-react';
+import { FullScreenGlassShell } from './FullScreenGlassShell';
+
+interface VersionLogModalProps {
+  onClose: () => void;
+}
+
+export interface VersionEntry {
+  version: string;
+  date: string;
+  title: string;
+  current?: boolean;
+  items: string[];
+}
+
+export const VERSION_HISTORY: VersionEntry[] = [
+  {
+    version: 'Version 7.0',
+    date: 'December 24, 2026',
+    title: 'Moon Light Hills Developer Theme, Cubio Wikipedia, Physics Timing & Missing Features',
+    current: true,
+    items: [
+      'Added Moon Light Hills as an exclusive Developer Theme for the devs of the game (Adrian_ and Cubio) featuring a continuous moving parallax starry sky, crescent moon, snow mountains, flower hills, wavy earth strata, riveted steel platforms, bold black outlines, and physics grass reacting to wind and footsteps',
+      'Added two new enemies—Shield Guard (front shield blocks head-on hits; defeat from behind or with a crate) and Ceiling Spider (hides on the ceiling until you walk underneath, drops onto your head, and must be shaken off by spamming E 5 times in 2 seconds)—plus a new Mario-style Death Animation with spinning fall off the edge and closing black borders',
+      'Added Cubio Wikipedia (/wiki & /wiki/<item>) with categorized sidebar navigation, visual item grid, live block, theme, egg, and World Record previews, automatic bright-orange cross-links, and downloadable release versions',
+      'Added the official Cubio Trailer on the /trailer screen and inside Settings',
+      'Overhauled the Underground theme with sparse random-colored glowing crystals in grass and dirt, crystal spike trees, and crumble tiles shattering into crystal shards on fall',
+      'Fixed game speed scaling with normalized delta-time physics so movement and timer seconds stay fair across both fast and slow computers',
+      'Added Account Deletion in Settings (renaming profiles to {Deleted Account} and clearing personal records, pets, coins, cosmetics, and Market listings while keeping published creations) plus chat rename notices',
+      'Documented Cubio Beta (https://git123hub496.github.io/CubioBeta/) accurately as the archived original beta builds from when Cubio was first made—old code hosted on GitHub rather than a beta of the new game',
+      'Recorded previously unlisted platform features including Cubiomas 2026 (/cubiomas), 12 Days of Cubiofest, Daily Maps & Daily Map History, Cubio Parental Service (PIN lock, daily limits, bedtime curfew, and kid-safe filters), Cubio Servers (/servers), Shacks (/shacks), Phone Remote Room Controller (/room/controller), Desktop Installers (/downloads for Windows, macOS, and Linux), Customizable Home Shortcuts, Cubio Search, Merge Accounts, Transfer Maps, Remix Trees, Controls Remapper, SVG Maker, Custom Theme Editor, Since You Were Gone update catalog, BT & Official badges, and Campaign Cutscenes',
+    ],
+  },
+  {
+    version: 'Version 6.0',
+    date: 'December 16, 2026',
+    title: 'Cubio AI v3, Expansion Pack, Train Tracks & Project Stitch Overhaul',
+    items: [
+      'Upgraded Cubio AI across level generation, NPC chat, and Project Stitch to cubio-v3',
+      'Added the Cubio Expansion Pack (/extensions) featuring 3x Giant Elixir, Enemy Morph, Coin Magnet, Time Slowmo, Phase Ghost, Rainbow Bounce Block, Mystery Surprise Box, Turbo Slide Block, and Moon Bubble Zone',
+      'Updated Extensions (/extensions) to work cleanly like Official Add-ons inside the app with instant Enable / Disable / Remove toggles and no computer file downloads',
+      'Added Train Tracks to the Car Extension so builders can route trains along custom track paths and elevations',
+      'Added realistic gravity, solid floor landing, and wall collision for Cubio NPCs',
+      'Overhauled Project Stitch to merge courses directly flush without wood bridge blocks between parts and filter out disconnected or nonsensical vertical/underground maps',
+      'Trained Cubio AI v3 layout synthesis on Cubio PaperWhite and Retro level grammar for varied multi-path courses and made NPCs answer questions directly without repeating user messages',
+      'Added R keyboard shortcut to replay from the Victory screen and Esc to go back in menus and modals',
+    ],
+  },
+  {
+    version: 'Version 5.0',
+    date: 'December 15, 2026',
+    title: 'The Extensions, Vehicles, NPC AI & Motion 5.0 Update',
+    items: [
+      'Launched Official Extensions (/extensions) as in-app official add-on packs with map compatibility checks before playing',
+      'Added the NPC Extension with Cubio NPC powered by cubio-v2 autonomous text chat and voice input/output via E',
+      'Added the Car Extension powered by cubio-v2 with NPC Cars, Trucks, Sports Cars, Buses, and Train crossing obstacles',
+      'Added interactive Doors directly into the base game with toggle open/close and paired warp modes',
+      'Upgraded CubioAI across the entire app to model cubio-v2',
+      'Added 15 Scratch-style motion code blocks to Plugins including move steps, turn clockwise/counter-clockwise, go to, glide, point in direction, point towards, X/Y position controls, edge bounce, and rotation styles',
+    ],
+  },
+  {
+    version: 'Version 4.0',
+    date: 'December 15, 2026',
+    title: 'The Cubio.AI Update',
+    items: [
+      'Upgraded Cubio.AI into a smart, in-house reasoning engine trained strictly on Maps, Users, and Storage with zero Gemini or external API keys required',
+      'Added full instruction and negative-constraint adherence so Cubio.AI honors every requested mechanic, count, custom object, theme, plugin, and all-elements showcase',
+      'Upgraded targeted existing-map editing to apply requested changes while preserving element IDs, custom sprites, and logic scripts',
+      'Connected Cubio.AI as the Project Stitch backend for cohesive endless course sequencing and seam transitions',
+      'Added seamless static-host and GitHub Pages support so Cubio.AI works natively on cubioplay.com and GitHub Pages alongside Express deployments',
+    ],
+  },
+  {
+    version: 'Version 3.6',
+    date: 'December 14, 2026',
+    title: 'Logic Plugins, Controller Keyboard, Name Sync & Navigation Updates',
+    items: [
+      'Added If / Then, If / Then / Else, and If Key Pressed conditional logic blocks to Plugins Studio and runtime execution',
+      'Username changes now propagate across maps, world records, pet world records, collaborations, chat messages, rooms, forums, worlds, addons, plugins, and sound tracks',
+      'Added Controller Mode on-screen keyboard navigable with D-Pad and A when focusing text inputs',
+      'Added Adrian_ admin access to Monitor and added a 404 Page Not Found screen for unrecognized routes',
+      'Added cubioplay.vercel.app and levelcraft.ai.studio to Other Links and minimized the Home Screen App Grid',
+      'Added chronological Version History log and live outdated-version refresh prompt',
+    ],
+  },
+  {
+    version: 'Version 3.5',
+    date: 'December 13, 2026',
+    title: 'My Feed & Mobile Controls Update',
+    items: [
+      'Added My Feed personalized recommendations on Home, Explore, after completing maps, and K-skip learning (3 maps per section)',
+      'Filtered already-played maps out of My Feed recommendations so new levels surface first',
+      'Fixed local avatar icon persistence',
+      'Added side-by-side mobile touch layout with virtual analog joystick, Jump button with audio, and mobile Play Random Map button',
+    ],
+  },
+  {
+    version: 'Version 3.4',
+    date: 'December 12, 2026',
+    title: 'Campaigns, Passport & Multiplayer Modes',
+    items: [
+      'Added My Cubio Passport progress and stats showcase',
+      'Added Zubio World solo and twin co-op ordered campaign stages',
+      'Added Cubio PaperWhite (100 levels), Cubio New World (50 levels), and Cubio Retro (25 levels)',
+      'Added Project Stitch endless stitched courses, 2D Cloud Survival & Mods, Wi-Fi/Online Party Rooms, Split-Screen, Mashups, and CubioShare Wi-Fi drops',
+    ],
+  },
+  {
+    version: 'Version 3.3',
+    date: 'December 10, 2026',
+    title: 'Studio Suite, Social, Pets & Glass Interface',
+    items: [
+      'Added Plugins Hub & Visual Plugin Design Studio with block coding and JS preview',
+      'Added Sound Editor custom tracks and SFX integration for maps',
+      'Added Chat & Group Messenger, Forums, Feedback, Monitor, Page Views analytics, Data Fetcher, and /embed portal',
+      'Added Pets, Hatchery Eggs, Pet Market, Leaderboards, and Real Liquid Glass / frosted glass appearance settings',
+    ],
+  },
+  {
+    version: 'Version 3.2',
+    date: 'November 2026',
+    title: 'Worlds, Cosmic & Interactive Mechanics',
+    items: [
+      'Added Cosmic theme, Black Holes, Dragon Eggs, Star Coins, Pushable Crates, Fog Zones, Gravity Pipes, and Trapdoors',
+      'Added World Builder, World Play timelines, Map Collaboration, and AI-assisted Map, World, and Plugin creation',
+    ],
+  },
+  {
+    version: 'Version 3.0',
+    date: 'November 2026',
+    title: 'Addon Studio & Accounts',
+    items: [
+      'Added Add-on Studio for custom blocks and visual packs',
+      'Added Password Security, NovaID authentication, and Public Profiles',
+      'Added Christmas Add-on: hats, snowmen, presents, festive theme, and seasonal Home screen',
+    ],
+  },
+  {
+    version: 'Version 2.0',
+    date: 'October 2026',
+    title: 'Addons, Audio & Enemies',
+    items: [
+      'Added Add-ons support alongside Halloween and Thanksgiving packs',
+      'Added built-in Music Tracks, Moving Platforms, Bosses, Portals, and Gravity Flips',
+    ],
+  },
+  {
+    version: 'Version 1.0',
+    date: 'September 2026',
+    title: 'Initial Release',
+    items: [
+      'Launched Cubio base platformer engine, Play Mode, Avatar Customizer, Map Editor, Explore Community Maps, and World Records',
+    ],
+  },
+];
+
+export const VersionLogModal: React.FC<VersionLogModalProps> = ({ onClose }) => {
+  return (
+    <FullScreenGlassShell
+      title="Version History"
+      subtitle="Chronological log of all additions and when they were released"
+      icon={<History className="w-5 h-5 text-indigo-600 dark:text-indigo-300" />}
+      onBack={onClose}
+      backLabel="Back to Home"
+      maxWidthClass="max-w-3xl"
+    >
+      <div className="flex flex-col gap-4">
+        {VERSION_HISTORY.map((entry) => (
+          <div
+            key={entry.version}
+            className="p-5 sm:p-6 rounded-3xl backdrop-blur-2xl bg-white/35 dark:bg-white/[0.08] border border-white/65 dark:border-white/20 shadow-lg space-y-3"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="text-base font-black text-slate-900 dark:text-white">
+                  {entry.version}
+                </span>
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  {entry.title}
+                </span>
+                {entry.current && (
+                  <span className="px-2.5 py-0.5 rounded-xl backdrop-blur-xl bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 border border-emerald-400/45 text-[10px] font-black uppercase tracking-wider">
+                    Current
+                  </span>
+                )}
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl backdrop-blur-xl bg-white/35 dark:bg-white/[0.08] border border-white/55 dark:border-white/15 text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                <Calendar className="w-3.5 h-3.5 opacity-75" />
+                <span>{entry.date}</span>
+              </span>
+            </div>
+
+            <ul className="text-sm text-slate-800 dark:text-slate-100 space-y-2 font-medium pl-1">
+              {entry.items.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-300 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </FullScreenGlassShell>
+  );
+};
